@@ -29,7 +29,7 @@ button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 2
 <main id="main"><h1>Change each sentence as directed</h1>
 <p style="color:var(--mu)">80 questions • 40 minutes • write your answer under each sentence, then press Submit.</p>
 <div id="qs"></div><button id="sub">Submit</button></main>
-<div id="over"><h1>Time Over</h1><p>Your 40 minutes have ended.</p><button id="show">View model answers</button><div id="ovans" style="text-align:left;max-width:760px;margin:20px auto"></div></div>
+<div id="over"><h1>Time Over</h1><p>Your 40 minutes have ended. This test is now closed.</p></div>
 <script>
 var G=[["Negative",[
 ["Everyone loves honesty.","There is no one who does not love honesty."],["She is always punctual.","She is never late."],["Rina is taller than Mita.","Mita is not as tall as Rina."],["Dhaka is the biggest city in Bangladesh.","No other city in Bangladesh is as big as Dhaka."],["Everybody wants peace.","There is nobody who does not want peace."],["He is honest.","He is not dishonest."],["We must obey our teachers.","We cannot but obey our teachers."],["As soon as he saw me, he ran away.","No sooner had he seen me than he ran away."],["Only the brave deserve the fair.","None but the brave deserve the fair."],["I like him.","I do not dislike him."],["He is the best student in the class.","No other student in the class is better than he."],["Everyone makes mistakes.","There is no one who does not make mistakes."],["He always tells the truth.","He never tells a lie."],["Honesty is the best policy.","No other policy is as good as honesty."]]],
@@ -53,12 +53,11 @@ var done=false;
 function reveal(box,withYou){L.forEach(function(q,i){var p=document.createElement("p");p.innerHTML='<b></b> <span></span><br><span class="ans"></span>';
 p.querySelector("b").textContent=(i+1)+".";p.querySelector("span").textContent=q.s;p.querySelector(".ans").textContent="✔ "+q.a;box.appendChild(p)})}
 function tick(){if(done)return;var r=END-(Date.now()-st);
-if(r<=0){done=true;document.getElementById("main").style.display="none";bar.style.display="none";document.getElementById("over").style.display="block";return}
+if(r<=0){done=true;document.getElementById("main").remove();bar.style.display="none";document.getElementById("over").style.display="block";return}
 var m=Math.floor(r/60000),sec=Math.floor(r/1000)%60;T.textContent=(m<10?"0":"")+m+":"+(sec<10?"0":"")+sec;if(r<300000)bar.className="bar low"}
 document.getElementById("sub").onclick=function(){if(done)return;done=true;
 L.forEach(function(q){var v=q.el.querySelector("textarea");v.readOnly=true;q.el.querySelector(".ans").textContent="Model answer: "+q.a});
 this.style.display="none";T.textContent="Submitted";window.scrollTo(0,0)};
-document.getElementById("show").onclick=function(){this.style.display="none";reveal(document.getElementById("ovans"))};
 tick();setInterval(tick,1000);
 </script>
 </body>
