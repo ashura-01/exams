@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Changing Sentences – 40 Minute Test</title>
+<meta name="claude:search" content="A timed English grammar test with 80 sentence-transformation questions: affirmative to negative, assertive, interrogative, imperative, optative and exclamatory. A 40-minute countdown starts on opening and the page switches to a Time Over screen at zero. Looks like an online exam paper.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f7fb;--card:#fff;--tx:#1b2333;--mu:#5d6779;--ac:#2e5597;--bd:#d9dfeb;--ok:#1a7f4b;--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2130;--tx:#e8ecf4;--mu:#9aa5ba;--ac:#7fa6ee;--bd:#2c3649;--ok:#4cc38a;--bad:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#10141c;--card:#1a2130;--tx:#e8ecf4;--mu:#9aa5ba;--ac:#7fa6ee;--bd:#2c3649;--ok:#4cc38a;--bad:#ff7b6b}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--ac);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ac);z-index:6}
+.bar b{font-size:1.4rem;font-variant-numeric:tabular-nums}.bar.low{background:var(--bad)}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0}h2{font-size:1.1rem;color:var(--ac);margin:26px 0 8px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:10px 0}
+.q p{margin:0 0 6px}.d{display:inline-block;background:var(--ac);color:#fff;border-radius:6px;padding:1px 8px;font-size:.85rem;margin-left:4px}
+textarea{width:100%;box-sizing:border-box;min-height:48px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 20px;font:inherit;cursor:pointer}
+.ans{margin-top:6px;color:var(--ok)}.you{color:var(--mu)}
+#over{display:none;text-align:center;padding:90px 16px}#over h1{font-size:2.4rem;color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"><span>Changing Sentences Test</span><span>Time left: <b id="t">40:00</b></span></div>
+<main id="main"><h1>Change each sentence as directed</h1>
+<p style="color:var(--mu)">80 questions • 40 minutes • write your answer under each sentence, then press Submit.</p>
+<div id="qs"></div><button id="sub">Submit</button></main>
+<div id="over"><h1>Time Over</h1><p>Your 40 minutes have ended.</p><button id="show">View model answers</button><div id="ovans" style="text-align:left;max-width:760px;margin:20px auto"></div></div>
+<script>
+var G=[["Negative",[
+["Everyone loves honesty.","There is no one who does not love honesty."],["She is always punctual.","She is never late."],["Rina is taller than Mita.","Mita is not as tall as Rina."],["Dhaka is the biggest city in Bangladesh.","No other city in Bangladesh is as big as Dhaka."],["Everybody wants peace.","There is nobody who does not want peace."],["He is honest.","He is not dishonest."],["We must obey our teachers.","We cannot but obey our teachers."],["As soon as he saw me, he ran away.","No sooner had he seen me than he ran away."],["Only the brave deserve the fair.","None but the brave deserve the fair."],["I like him.","I do not dislike him."],["He is the best student in the class.","No other student in the class is better than he."],["Everyone makes mistakes.","There is no one who does not make mistakes."],["He always tells the truth.","He never tells a lie."],["Honesty is the best policy.","No other policy is as good as honesty."]]],
+["Assertive",[
+["Who does not love his country?","Everyone loves his country."],["How beautiful the rose is!","The rose is very beautiful."],["What a nice day it is!","It is a very nice day."],["Is health not above wealth?","Health is above wealth."],["Who can deny this fact?","No one can deny this fact."],["How fast time flies!","Time flies very fast."],["What a pity it is!","It is a great pity."],["Isn't honesty the best policy?","Honesty is the best policy."],["Who is there that does not fear death?","Everyone fears death."],["Alas! He is dead.","It is sad that he is dead."],["What a brave man he is!","He is a very brave man."],["Can a leopard change its spots?","A leopard cannot change its spots."],["How foolish he is!","He is very foolish."]]],
+["Interrogative",[
+["Everyone loves money.","Who does not love money?"],["Honesty is the best policy.","Isn't honesty the best policy?"],["Nobody can live without water.","Who can live without water?"],["He is a good boy.","Isn't he a good boy?"],["We cannot forget our mother tongue.","Can we forget our mother tongue?"],["Health is the greatest wealth.","Isn't health the greatest wealth?"],["No one likes a liar.","Who likes a liar?"],["Everybody knows the truth.","Who does not know the truth?"],["The sun rises in the east.","Doesn't the sun rise in the east?"],["Man cannot live without food.","Can man live without food?"],["It is a very beautiful flower.","Isn't it a very beautiful flower?"],["Success is not easy.","Is success easy?"],["We must keep our surroundings clean.","Mustn't we keep our surroundings clean?"]]],
+["Imperative",[
+["You should obey your parents.","Obey your parents."],["We should help the poor.","Let us help the poor."],["You must not tell a lie.","Do not tell a lie."],["I request you to open the door.","Please open the door."],["We should respect our elders.","Let us respect our elders."],["You ought to keep quiet.","Keep quiet."],["Will you please help me?","Please help me."],["We should not waste time.","Let us not waste time."],["You should take care of your health.","Take care of your health."],["You must be punctual.","Be punctual."],["Why don't you go there?","Go there."],["You are to do the work at once.","Do the work at once."],["I advise you to read books regularly.","Read books regularly."]]],
+["Optative",[
+["I wish that you may live long.","May you live long!"],["I pray that you may be happy.","May you be happy!"],["I pray to God to bless you.","May God bless you!"],["I hope you will succeed.","May you succeed!"],["We wish that the country may prosper.","May the country prosper!"],["I wish I were a bird.","Would that I were a bird!"],["We pray that Allah may forgive him.","May Allah forgive him!"],["I wish your journey may be safe.","May your journey be safe!"],["I pray that peace may prevail on earth.","May peace prevail on earth!"],["I wish that your dream may come true.","May your dream come true!"],["We want that our team may win.","May our team win!"],["I pray that the soul of the deceased may rest in peace.","May the soul of the deceased rest in peace!"],["I wish you a happy life.","May you have a happy life!"]]],
+["Exclamatory",[
+["The rose is very beautiful.","How beautiful the rose is!"],["It is a very nice day.","What a nice day it is!"],["He is very clever.","How clever he is!"],["She sings very sweetly.","How sweetly she sings!"],["It is a great pity.","What a pity it is!"],["He is a very brave man.","What a brave man he is!"],["The flower smells very sweet.","How sweet the flower smells!"],["The weather is very pleasant.","How pleasant the weather is!"],["It is a very interesting story.","What an interesting story it is!"],["He is a very foolish boy.","What a foolish boy he is!"],["The night is very dark.","How dark the night is!"],["She is a very kind lady.","What a kind lady she is!"],["The river is very turbulent.","How turbulent the river is!"],["It was a very horrible accident.","What a horrible accident it was!"]]]];
+var L=[],n=0,qs=document.getElementById("qs"),T=document.getElementById("t"),bar=document.getElementById("bar");
+G.forEach(function(g){var h=document.createElement("h2");h.textContent=g[0]==="Negative"?"Affirmative to Negative":g[0];qs.appendChild(h);
+g[1].forEach(function(x){n++;var d=document.createElement("div");d.className="q";d.innerHTML='<p><b>'+n+'.</b> <span></span> <span class="d"></span></p><textarea></textarea><div class="ans"></div>';
+d.querySelector("span").textContent=x[0];d.querySelector(".d").textContent="→ "+g[0];qs.appendChild(d);L.push({s:x[0],a:x[1],el:d})})});
+var END=40*60*1000,st=Date.now();
+try{var s=sessionStorage.getItem("st");if(s)st=+s;else sessionStorage.setItem("st",st)}catch(e){}
+var done=false;
+function reveal(box,withYou){L.forEach(function(q,i){var p=document.createElement("p");p.innerHTML='<b></b> <span></span><br><span class="ans"></span>';
+p.querySelector("b").textContent=(i+1)+".";p.querySelector("span").textContent=q.s;p.querySelector(".ans").textContent="✔ "+q.a;box.appendChild(p)})}
+function tick(){if(done)return;var r=END-(Date.now()-st);
+if(r<=0){done=true;document.getElementById("main").style.display="none";bar.style.display="none";document.getElementById("over").style.display="block";return}
+var m=Math.floor(r/60000),sec=Math.floor(r/1000)%60;T.textContent=(m<10?"0":"")+m+":"+(sec<10?"0":"")+sec;if(r<300000)bar.className="bar low"}
+document.getElementById("sub").onclick=function(){if(done)return;done=true;
+L.forEach(function(q){var v=q.el.querySelector("textarea");v.readOnly=true;q.el.querySelector(".ans").textContent="Model answer: "+q.a});
+this.style.display="none";T.textContent="Submitted";window.scrollTo(0,0)};
+document.getElementById("show").onclick=function(){this.style.display="none";reveal(document.getElementById("ovans"))};
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
